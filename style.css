@@ -22,6 +22,62 @@ body {
 }
 
 /* --------------------
+　インデックスボタン設定
+-------------------- */
+
+/* ラジオボタン自体は非表示にする */
+input[type="radio"] {
+  display: none;
+}
+
+/* 横並びのインデックス（タブ部分） */
+.tab-menu {
+  display: flex;
+  background-color: #f0f0f0;
+  border-bottom: 2px solid #ccc;
+  flex-shrink: 0;
+}
+
+.tab-menu label {
+  padding: 15px 25px;
+  cursor: pointer;
+  font-weight: bold;
+  border-right: 1px solid #ddd;
+}
+
+.tab-menu label:hover {
+  background-color: #e2e2e2;
+}
+
+/* 選択中のタブの色を変える */
+#tab1:checked ~ .tab-menu label[for="tab1"],
+#tab2:checked ~ .tab-menu label[for="tab2"],
+#tab3:checked ~ .tab-menu label[for="tab3"],
+#tab4:checked ~ .tab-menu label[for="tab4"],
+#tab5:checked ~ .tab-menu label[for="tab5"],
+#tab6:checked ~ .tab-menu label[for="tab6"] {
+  background-color: #007bff;
+  color: white;
+}
+
+/* コンテンツエリア（初期状態はすべて非表示） */
+.tab-content {
+  display: none;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+/* 選択されたタブに対応するコンテンツだけを表示 */
+#tab1:checked ~ #content1,
+#tab2:checked ~ #content2,
+#tab3:checked ~ #content3,
+#tab4:checked ~ #content4,
+#tab5:checked ~ #content5,
+#tab6:checked ~ #content6 {
+  display: block;
+}
+
+/* --------------------
         見出し
 -------------------- */
 
